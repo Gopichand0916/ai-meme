@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Creator | AI Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-magic"></i> AI Creator
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="meme.html">Meme Generator</a></li>
+            <li><a href="poster.html" class="active">Poster Creator</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <main class="creator-main">
+        <div class="creator-container">
+            <aside class="creator-sidebar">
+                <h2><i class="fas fa-image"></i> Poster Creator</h2>
+                <div class="control-group">
+                    <label>Poster Size</label>
+                    <div class="size-options">
+                        <button class="size-btn active" data-width="800" data-height="1200">Portrait</button>
+                        <button class="size-btn" data-width="1200" data-height="800">Landscape</button>
+                        <button class="size-btn" data-width="1080" data-height="1080">Square</button>
+                        <button class="size-btn" data-width="1080" data-height="1920">Story</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Event Type</label>
+                    <select id="eventType">
+                        <option value="">Select event type...</option>
+                        <option value="cultural">Cultural Fest</option>
+                        <option value="tech">Tech Event/Hackathon</option>
+                        <option value="sports">Sports Event</option>
+                        <option value="seminar">Seminar/Workshop</option>
+                        <option value="club">Club Recruitment</option>
+                        <option value="party">Party/Social</option>
+                        <option value="awareness">Awareness Campaign</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Background</label>
+                    <div class="bg-options">
+                        <div class="bg-type-tabs">
+                            <button class="bg-tab active" data-type="color">Color</button>
+                            <button class="bg-tab" data-type="gradient">Gradient</button>
+                            <button class="bg-tab" data-type="image">Image</button>
+                        </div>
+                        <div class="bg-panel" id="colorPanel">
+                            <input type="color" id="bgColor" value="#1a1a2e">
+                        </div>
+                        <div class="bg-panel hidden" id="gradientPanel">
+                            <div class="gradient-presets">
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></div>
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></div>
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></div>
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"></div>
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)"></div>
+                                <div class="gradient-preset" data-gradient="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"></div>
+                            </div>
+                        </div>
+                        <div class="bg-panel hidden" id="imagePanel">
+                            <div class="upload-zone" id="posterBgUpload">
+                                <i class="fas fa-image"></i>
+                                <p>Upload background image</p>
+                                <input type="file" id="bgFileInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Add Elements</label>
+                    <div class="element-buttons">
+                        <button class="element-btn" id="addTitle">
+                            <i class="fas fa-heading"></i> Title
+                        </button>
+                        <button class="element-btn" id="addSubtitle">
+                            <i class="fas fa-font"></i> Subtitle
+                        </button>
+                        <button class="element-btn" id="addBody">
+                            <i class="fas fa-paragraph"></i> Body Text
+                        </button>
+                        <button class="element-btn" id="addImage">
+                            <i class="fas fa-image"></i> Image
+                        </button>
+                        <button class="element-btn" id="addShape">
+                            <i class="fas fa-shapes"></i> Shape
+                        </button>
+                        <button class="element-btn" id="addIcon">
+                            <i class="fas fa-icons"></i> Icon
+                        </button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>AI Content Generator</label>
+                    <input type="text" id="eventName" placeholder="Enter event name...">
+                    <textarea id="eventDetails" placeholder="Brief event details..."></textarea>
+                    <button class="btn btn-ai" id="generateContent">
+                        <i class="fas fa-robot"></i> Generate Poster Content
+                    </button>
+                </div>
+                <div class="control-group" id="elementProperties" style="display: none;">
+                    <label>Element Properties</label>
+                    <div class="property-panel">
+                        <input type="text" id="elementText" placeholder="Text content...">
+                        <select id="elementFont">
+                            <option value="Poppins">Poppins</option>
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Playfair Display">Playfair Display</option>
+                            <option value="Oswald">Oswald</option>
+                            <option value="Bebas Neue">Bebas Neue</option>
+                        </select>
+                        <div class="property-row">
+                            <input type="number" id="elementSize" placeholder="Size" value="48">
+                            <input type="color" id="elementColor" value="#ffffff">
+                        </div>
+                        <div class="align-buttons">
+                            <button class="align-btn" data-align="left"><i class="fas fa-align-left"></i></button>
+                            <button class="align-btn active" data-align="center"><i class="fas fa-align-center"></i></button>
+                            <button class="align-btn" data-align="right"><i class="fas fa-align-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <section class="creator-canvas poster-canvas">
+                <div class="canvas-toolbar">
+                    <button class="tool-btn" id="undoPoster" title="Undo">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button class="tool-btn" id="redoPoster" title="Redo">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="tool-btn" id="deletePoster" title="Delete Selected">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="tool-btn" id="layerUp" title="Bring Forward">
+                        <i class="fas fa-layer-group"></i>
+                    </button>
+                    <div class="zoom-controls">
+                        <button class="tool-btn" id="zoomOut"><i class="fas fa-search-minus"></i></button>
+                        <span id="zoomLevel">100%</span>
+                        <button class="tool-btn" id="zoomIn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+                <div class="poster-workspace">
+                    <div class="poster-container" id="posterContainer">
+                        <!-- Draggable elements will be added here -->
+                        <div class="poster-element title-element" data-type="title" contenteditable="true">
+                            EVENT TITLE
+                        </div>
+                        <div class="poster-element subtitle-element" data-type="subtitle" contenteditable="true">
+                            Subtitle goes here
+                        </div>
+                        <div class="poster-element body-element" data-type="body" contenteditable="true">
+                            Date: XX/XX/2026<br>
+                            Time: XX:XX PM<br>
+                            Venue: Your Venue
+                        </div>
+                    </div>
+                </div>
+                <div class="canvas-actions">
+                    <button class="btn btn-secondary" id="previewPoster">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button class="btn btn-primary" id="downloadPoster">
+                        <i class="fas fa-download"></i> Download Poster
+                    </button>
+                    <button class="btn btn-share" id="sharePoster">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- Shape Picker Modal -->
+    <div class="modal" id="shapeModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Choose a Shape</h3>
+            <div class="shape-grid">
+                <div class="shape-option" data-shape="circle"><div class="shape circle"></div></div>
+                <div class="shape-option" data-shape="square"><div class="shape square"></div></div>
+                <div class="shape-option" data-shape="triangle"><div class="shape triangle"></div></div>
+                <div class="shape-option" data-shape="star"><div class="shape star">★</div></div>
+                <div class="shape-option" data-shape="line"><div class="shape line"></div></div>
+                <div class="shape-option" data-shape="arrow"><div class="shape arrow">→</div></div>
+            </div>
+        </div>
+    </div>
+    <!-- Icon Picker Modal -->
+    <div class="modal" id="iconModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Choose an Icon</h3>
+            <div class="icon-search">
+                <input type="text" id="iconSearch" placeholder="Search icons...">
+            </div>
+            <div class="icon-grid" id="iconGrid">
+                <div class="icon-option"><i class="fas fa-music"></i></div>
+                <div class="icon-option"><i class="fas fa-microphone"></i></div>
+                <div class="icon-option"><i class="fas fa-trophy"></i></div>
+                <div class="icon-option"><i class="fas fa-star"></i></div>
+                <div class="icon-option"><i class="fas fa-calendar"></i></div>
+                <div class="icon-option"><i class="fas fa-clock"></i></div>
+                <div class="icon-option"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="icon-option"><i class="fas fa-graduation-cap"></i></div>
+                <div class="icon-option"><i class="fas fa-book"></i></div>
+                <div class="icon-option"><i class="fas fa-laptop-code"></i></div>
+                <div class="icon-option"><i class="fas fa-futbol"></i></div>
+                <div class="icon-option"><i class="fas fa-basketball-ball"></i></div>
+                <div class="icon-option"><i class="fas fa-paint-brush"></i></div>
+                <div class="icon-option"><i class="fas fa-camera"></i></div>
+                <div class="icon-option"><i class="fas fa-film"></i></div>
+                <div class="icon-option"><i class="fas fa-gamepad"></i></div>
+                <div class="icon-option"><i class="fas fa-heart"></i></div>
+                <div class="icon-option"><i class="fas fa-lightbulb"></i></div>
+                <div class="icon-option"><i class="fas fa-rocket"></i></div>
+                <div class="icon-option"><i class="fas fa-users"></i></div>
+            </div>
+        </div>
+    </div>
+    <script src="[html2canvas.hertzen.com](https://html2canvas.hertzen.com/dist/html2canvas.min.js)"></script>
+    <script src="script.js"></script>
+</body>
+</html>

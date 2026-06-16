@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Generator | AI Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-magic"></i> AI Creator
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="meme.html" class="active">Meme Generator</a></li>
+            <li><a href="poster.html">Poster Creator</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <main class="creator-main">
+        <div class="creator-container">
+            <aside class="creator-sidebar">
+                <h2><i class="fas fa-laugh-squint"></i> Meme Generator</h2>
+                
+                <div class="control-group">
+                    <label>Choose Template</label>
+                    <div class="template-grid">
+                        <div class="template-thumb active" data-template="drake">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/30b1gx.jpg)" alt="Drake">
+                        </div>
+                        <div class="template-thumb" data-template="distracted">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/1ur9b0.jpg)" alt="Distracted">
+                        </div>
+                        <div class="template-thumb" data-template="buttons">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/1g8my4.jpg)" alt="Two Buttons">
+                        </div>
+                        <div class="template-thumb" data-template="change">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/24y43o.jpg)" alt="Change My Mind">
+                        </div>
+                        <div class="template-thumb" data-template="doge">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/4t0m5.jpg)" alt="Doge">
+                        </div>
+                        <div class="template-thumb" data-template="success">
+                            <img src="[i.imgflip.com](https://i.imgflip.com/1bhk.jpg)" alt="Success Kid">
+                        </div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Or Upload Your Own</label>
+                    <div class="upload-zone" id="memeUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drop image here or click to upload</p>
+                        <input type="file" id="memeFileInput" accept="image/*" hidden>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="topText">Top Text</label>
+                    <input type="text" id="topText" placeholder="Enter top text...">
+                </div>
+                <div class="control-group">
+                    <label for="bottomText">Bottom Text</label>
+                    <input type="text" id="bottomText" placeholder="Enter bottom text...">
+                </div>
+                <div class="control-group">
+                    <label>AI Caption Generator</label>
+                    <select id="memeCategory">
+                        <option value="">Select meme category...</option>
+                        <option value="college">College Life</option>
+                        <option value="exams">Exam Season</option>
+                        <option value="coding">Coding/Tech</option>
+                        <option value="assignments">Assignments</option>
+                        <option value="hostel">Hostel Life</option>
+                        <option value="professors">Professors</option>
+                    </select>
+                    <button class="btn btn-ai" id="generateCaption">
+                        <i class="fas fa-robot"></i> Generate AI Caption
+                    </button>
+                </div>
+                <div class="control-group">
+                    <label>Text Style</label>
+                    <div class="style-options">
+                        <select id="fontFamily">
+                            <option value="Impact">Impact</option>
+                            <option value="Arial Black">Arial Black</option>
+                            <option value="Comic Sans MS">Comic Sans</option>
+                            <option value="Bebas Neue">Bebas Neue</option>
+                        </select>
+                        <input type="number" id="fontSize" value="40" min="20" max="80">
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>Text Effects</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="textOutline" checked>
+                            <span>Black Outline</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="textShadow">
+                            <span>Drop Shadow</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+            <section class="creator-canvas">
+                <div class="canvas-toolbar">
+                    <button class="tool-btn" id="undoBtn" title="Undo">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button class="tool-btn" id="redoBtn" title="Redo">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="tool-btn" id="resetBtn" title="Reset">
+                        <i class="fas fa-refresh"></i>
+                    </button>
+                </div>
+                
+                <div class="canvas-wrapper">
+                    <canvas id="memeCanvas" width="600" height="600"></canvas>
+                </div>
+                <div class="canvas-actions">
+                    <button class="btn btn-secondary" id="previewMeme">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button class="btn btn-primary" id="downloadMeme">
+                        <i class="fas fa-download"></i> Download Meme
+                    </button>
+                    <button class="btn btn-share" id="shareMeme">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <!-- AI Caption Modal -->
+    <div class="modal" id="captionModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3><i class="fas fa-robot"></i> AI Generated Captions</h3>
+            <div class="caption-suggestions" id="captionSuggestions">
+                <!-- AI suggestions will appear here -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
